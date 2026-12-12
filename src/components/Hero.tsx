@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
+import Lenis from "lenis";
 import {
   animate,
   motion,
@@ -592,10 +593,19 @@ export function Hero() {
             const target = document.getElementById("benefits");
             if (target) {
               e.preventDefault();
-              target.scrollIntoView({
-                behavior: shouldReduceMotion ? "auto" : "smooth",
-                block: "start",
-              });
+              const lenis = Lenis.get(document.documentElement);
+              if (lenis) {
+                lenis.scrollTo(target, {
+                  offset: 0,
+                  duration: 1.15,
+                  immediate: Boolean(shouldReduceMotion),
+                });
+              } else {
+                target.scrollIntoView({
+                  behavior: shouldReduceMotion ? "auto" : "smooth",
+                  block: "start",
+                });
+              }
             }
           }}
           className="group flex flex-col items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-full p-1"

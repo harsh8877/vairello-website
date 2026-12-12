@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import Lenis from "lenis";
 import {
   AnimatePresence,
   motion,
@@ -67,12 +68,16 @@ export function Navbar() {
   });
 
   useEffect(() => {
+    const lenis = Lenis.get(document.documentElement);
+
     if (!mobileMenuOpen) {
       document.body.style.overflow = "";
+      lenis?.start();
       return;
     }
 
     document.body.style.overflow = "hidden";
+    lenis?.stop();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -83,29 +88,48 @@ export function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
+      lenis?.start();
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
   const scrollToSection = useCallback(
     (sectionId: string, fallbackId?: string) => {
+      const lenis = Lenis.get(document.documentElement);
       const target =
         document.getElementById(sectionId) ??
         (fallbackId ? document.getElementById(fallbackId) : null);
 
       if (target) {
-        target.scrollIntoView({
-          behavior: shouldReduceMotion ? "auto" : "smooth",
-          block: "start",
-        });
+        if (lenis) {
+          lenis.start();
+          lenis.scrollTo(target, {
+            offset: 0,
+            duration: 1.15,
+            immediate: Boolean(shouldReduceMotion),
+          });
+        } else {
+          target.scrollIntoView({
+            behavior: shouldReduceMotion ? "auto" : "smooth",
+            block: "start",
+          });
+        }
         return;
       }
 
       if (sectionId === "top") {
-        window.scrollTo({
-          top: 0,
-          behavior: shouldReduceMotion ? "auto" : "smooth",
-        });
+        if (lenis) {
+          lenis.start();
+          lenis.scrollTo(0, {
+            duration: 1.15,
+            immediate: Boolean(shouldReduceMotion),
+          });
+        } else {
+          window.scrollTo({
+            top: 0,
+            behavior: shouldReduceMotion ? "auto" : "smooth",
+          });
+        }
       }
     },
     [shouldReduceMotion],
