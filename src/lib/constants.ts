@@ -18,6 +18,11 @@ export const WHATSAPP_NUMBER = "REPLACE_ME"; // Country code + number without '+
 export const INSTAGRAM_URL = "https://www.instagram.com/REPLACE_ME";
 
 export const BRAND_COLORS = {
+  brand900: "#0A2E5C",
+  brand700: "#0F4380",
+  brand500: "#2E8FD0",
+  brand200: "#BFDDF3",
+  brand50: "#E8F3FB",
   deepBlue: "#0F4380",
   brightBlue: "#2E8FD0",
   sky: "#E8F3FB",

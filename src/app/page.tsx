@@ -1,16 +1,33 @@
 import { BRAND_NAME, PRODUCT_NAME, SLOGAN, TAGLINE } from "@/lib/constants";
+import { Button, Section, SectionHeading, Sparkle } from "@/components/ui";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-brand-white text-brand-deep flex flex-col items-center justify-center px-6 text-center">
+    <main className="flex min-h-screen flex-col items-center justify-center">
       {/* Sections will be mounted here as each section component is built */}
-      <p className="text-sm font-medium tracking-widest uppercase text-brand-bright">
-        {BRAND_NAME} · {TAGLINE}
-      </p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-        {PRODUCT_NAME}
-      </h1>
-      <p className="mt-2 text-base text-brand-deep/75">{SLOGAN}</p>
+      <Section size="narrow" className="text-center">
+        <div className="glass relative rounded-3xl px-8 py-14 sm:px-14 sm:py-16">
+          <div className="mb-5 flex items-center justify-center gap-2.5 text-brand-500">
+            <Sparkle size={18} delay={0} />
+            <span className="text-xs font-semibold uppercase tracking-[0.22em]">
+              {BRAND_NAME} · {TAGLINE}
+            </span>
+            <Sparkle size={18} delay={0.6} />
+          </div>
+
+          <SectionHeading
+            as="h1"
+            title={PRODUCT_NAME}
+            description={SLOGAN}
+            align="center"
+          />
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Button variant="primary">Shop Now</Button>
+            <Button variant="secondary">Explore Surfaces</Button>
+          </div>
+        </div>
+      </Section>
     </main>
   );
 }
