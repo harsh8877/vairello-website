@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import Lenis from "lenis";
+import { MotionConfig } from "motion/react";
 import "lenis/dist/lenis.css";
 
 export interface SmoothScrollProps {
@@ -16,9 +17,8 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
     const lenis = new Lenis({
       lerp: 0.085,
-      duration: 1.2,
       smoothWheel: true,
-      anchors: true,
+      anchors: { duration: 1.15 },
       respectReducedMotion: true,
     });
 
@@ -37,5 +37,5 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     };
   }, []);
 
-  return <>{children}</>;
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

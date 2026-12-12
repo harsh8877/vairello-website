@@ -37,7 +37,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-brand-700 text-white border border-brand-700 shadow-[0_12px_30px_-10px_rgba(15,67,128,0.45)] hover:bg-brand-900 hover:border-brand-900 hover:shadow-[0_18px_38px_-10px_rgba(10,46,92,0.5)]",
   secondary:
-    "bg-white/75 backdrop-blur-md text-brand-700 border border-brand-200 shadow-[0_10px_28px_-12px_rgba(15,67,128,0.18)] hover:border-brand-500 hover:bg-brand-50/85 hover:text-brand-900",
+    "bg-white/80 backdrop-blur-md text-brand-700 border-[1.5px] border-brand-700/25 shadow-[0_10px_28px_-12px_rgba(15,67,128,0.16)] hover:border-brand-500 hover:bg-brand-50/90 hover:text-brand-900",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -118,7 +118,11 @@ export function Button(props: ButtonProps) {
               ? { x: "220%", opacity: [0, 0.85, 0] }
               : { x: "-140%", opacity: 0 }
           }
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          transition={
+            isHovered
+              ? { duration: 0.75, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 0 }
+          }
           className={cn(
             "pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-24 bg-gradient-to-r from-transparent to-transparent",
             SHINE_CLASSES[variant]

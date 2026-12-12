@@ -211,7 +211,7 @@ export function Hero() {
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-gradient-to-b from-white via-brand-50/80 to-white pt-24 pb-20 sm:pt-28 sm:pb-24"
+      className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden bg-linear-to-b from-white via-brand-50/80 to-white pt-24 pb-20 sm:pt-28 sm:pb-24"
     >
       {/* Animated Soft Gradient Mesh Background */}
       <div
@@ -233,7 +233,7 @@ export function Hero() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute -top-[18%] -left-[12%] h-[60vmax] w-[60vmax] rounded-full bg-brand-200/55 blur-[110px]"
+          className="absolute top-[-18%] left-[-12%] h-[60vmax] w-[60vmax] rounded-full bg-brand-200/55 blur-[110px]"
         />
 
         <motion.div
@@ -251,7 +251,7 @@ export function Hero() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute top-[12%] -right-[14%] h-[58vmax] w-[58vmax] rounded-full bg-brand-50/95 blur-[100px]"
+          className="absolute top-[12%] right-[-14%] h-[58vmax] w-[58vmax] rounded-full bg-brand-50/95 blur-[100px]"
         />
 
         <motion.div
@@ -269,7 +269,7 @@ export function Hero() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute -bottom-[24%] left-[18%] h-[54vmax] w-[54vmax] rounded-full bg-brand-200/45 blur-[120px]"
+          className="absolute bottom-[-24%] left-[18%] h-[54vmax] w-[54vmax] rounded-full bg-brand-200/45 blur-[120px]"
         />
 
         {/* Crisp white luminosity veil to keep typography contrast effortless */}
@@ -324,7 +324,7 @@ export function Hero() {
                   ease: "easeInOut",
                 },
               }}
-              className="absolute top-0 rounded-full border border-white/80 bg-gradient-to-br from-white/60 via-brand-50/20 to-brand-200/35 shadow-[inset_0_2px_8px_rgba(255,255,255,0.9),0_4px_16px_rgba(46,143,208,0.08)]"
+              className="absolute top-0 rounded-full border border-white/80 bg-linear-to-br from-white/60 via-brand-50/20 to-brand-200/35 shadow-[inset_0_2px_8px_rgba(255,255,255,0.9),0_4px_16px_rgba(46,143,208,0.08)]"
             >
               {/* Specular soap-bubble highlight */}
               <span className="absolute top-[16%] left-[19%] h-[26%] w-[26%] rounded-full bg-white/90 blur-[0.5px]" />
@@ -385,7 +385,7 @@ export function Hero() {
                       <span
                         className={
                           isSecondHalf
-                            ? "inline-block bg-gradient-to-r from-brand-700 via-brand-500 to-brand-700 bg-clip-text text-transparent"
+                            ? "inline-block bg-linear-to-r from-brand-700 via-brand-500 to-brand-700 bg-clip-text text-transparent"
                             : "inline-block"
                         }
                       >
@@ -402,7 +402,7 @@ export function Hero() {
                         }}
                         className={
                           isSecondHalf
-                            ? "inline-block bg-gradient-to-r from-brand-700 via-brand-500 to-brand-700 bg-clip-text text-transparent"
+                            ? "inline-block bg-linear-to-r from-brand-700 via-brand-500 to-brand-700 bg-clip-text text-transparent"
                             : "inline-block"
                         }
                       >
@@ -468,7 +468,7 @@ export function Hero() {
 
         {/* Right / Center Bottle Showcase */}
         <div className="relative flex flex-col items-center justify-center lg:col-span-6">
-          <div className="relative flex w-full max-w-[340px] flex-col items-center justify-center sm:max-w-[420px] lg:max-w-[480px]">
+          <div className="relative flex w-full max-w-85 flex-col items-center justify-center sm:max-w-105 lg:max-w-120">
             {/* Soft Blue Glow Circle Behind Bottle */}
             <motion.div
               aria-hidden="true"
@@ -490,7 +490,7 @@ export function Hero() {
                       ease: "easeInOut",
                     }
               }
-              className="pointer-events-none absolute top-1/2 left-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-brand-200/85 via-brand-500/20 to-white/90 blur-3xl"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-tr from-brand-200/85 via-brand-500/20 to-white/90 blur-3xl"
             />
 
             {/* Secondary Crisp Halo Ring */}
@@ -500,7 +500,7 @@ export function Hero() {
             />
 
             {/* Bottle Entrance (scale 0.8->1 + blur(12px)->0 + opacity) + Mouse Parallax + Float */}
-            <div className="relative z-10 w-full [perspective:1100px]">
+            <div className="relative z-10 w-full perspective-[1100px]">
               <motion.div
                 style={
                   enableParallax
@@ -513,7 +513,7 @@ export function Hero() {
                       }
                     : undefined
                 }
-                className="relative mx-auto w-[250px] sm:w-[320px] md:w-[360px] lg:w-[420px]"
+                className="relative mx-auto w-62.5 sm:w-[320px] md:w-90 lg:w-105"
               >
                 <motion.div
                   initial={
@@ -530,7 +530,7 @@ export function Hero() {
                 >
                   <motion.div
                     style={shouldReduceMotion ? undefined : { y: floatY }}
-                    className="relative aspect-[4/5] w-full"
+                    className="relative aspect-4/5 w-full"
                   >
                     <Image
                       src={IMAGE_PATHS.bottles}
@@ -616,17 +616,17 @@ export function Hero() {
                 shouldReduceMotion
                   ? undefined
                   : {
-                      y: [0, 12, 0],
-                      opacity: [1, 0.25, 1],
+                      y: [0, 12],
+                      opacity: [1, 0],
                     }
               }
               transition={
                 shouldReduceMotion
                   ? undefined
                   : {
-                      duration: 1.8,
+                      duration: 1.5,
                       repeat: Infinity,
-                      ease: "easeInOut",
+                      ease: "easeOut",
                     }
               }
               className="block h-1.5 w-1.5 rounded-full bg-brand-700"

@@ -27,11 +27,14 @@
   --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sora: var(--font-sora);
   --font-inter: var(--font-inter);
+
+  --shadow-soft: 0 12px 36px -12px rgb(15 67 128 / 0.12);
+  --shadow-card: 0 18px 48px -16px rgb(15 67 128 / 0.12);
 }
 
 /* Smooth scrolling is intentionally disabled; Lenis manages scroll physics */
 html {
-  scroll-behavior: auto;
+  scroll-behavior: auto !important;
   scrollbar-width: thin;
   scrollbar-color: var(--brand-500) var(--brand-50);
 }
