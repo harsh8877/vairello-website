@@ -108,12 +108,12 @@ export function Navbar() {
         });
       }
     },
-    [shouldReduceMotion]
+    [shouldReduceMotion],
   );
 
   const handleLinkClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
-    sectionId: string
+    sectionId: string,
   ) => {
     event.preventDefault();
     setMobileMenuOpen(false);
@@ -151,7 +151,7 @@ export function Navbar() {
           "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300",
           isScrolled
             ? "border-b border-brand-200/70 bg-white/75 shadow-[0_12px_36px_-14px_rgba(15,67,128,0.14)] backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
+            : "border-b border-transparent bg-transparent",
         )}
       >
         <nav
@@ -219,16 +219,22 @@ export function Navbar() {
                 "relative z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-200 lg:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
                 isScrolled || mobileMenuOpen
                   ? "border-brand-200/80 bg-white/85 text-brand-900 shadow-sm backdrop-blur-md"
-                  : "border-brand-200/60 bg-white/60 text-brand-900 backdrop-blur-md hover:bg-white/85"
+                  : "border-brand-200/60 bg-white/60 text-brand-900 backdrop-blur-md hover:bg-white/85",
               )}
             >
               <AnimatePresence mode="wait" initial={false}>
                 {mobileMenuOpen ? (
                   <motion.span
                     key="close"
-                    initial={shouldReduceMotion ? false : { rotate: -90, opacity: 0 }}
+                    initial={
+                      shouldReduceMotion ? false : { rotate: -90, opacity: 0 }
+                    }
                     animate={{ rotate: 0, opacity: 1 }}
-                    exit={shouldReduceMotion ? undefined : { rotate: 90, opacity: 0 }}
+                    exit={
+                      shouldReduceMotion
+                        ? undefined
+                        : { rotate: 90, opacity: 0 }
+                    }
                     transition={{ duration: 0.2 }}
                     className="inline-flex"
                   >
@@ -237,9 +243,15 @@ export function Navbar() {
                 ) : (
                   <motion.span
                     key="menu"
-                    initial={shouldReduceMotion ? false : { rotate: 90, opacity: 0 }}
+                    initial={
+                      shouldReduceMotion ? false : { rotate: 90, opacity: 0 }
+                    }
                     animate={{ rotate: 0, opacity: 1 }}
-                    exit={shouldReduceMotion ? undefined : { rotate: -90, opacity: 0 }}
+                    exit={
+                      shouldReduceMotion
+                        ? undefined
+                        : { rotate: -90, opacity: 0 }
+                    }
                     transition={{ duration: 0.2 }}
                     className="inline-flex"
                   >
@@ -264,7 +276,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-gradient-to-b from-white/95 via-brand-50/95 to-brand-200/50 px-6 pt-28 pb-10 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-linear-to-b from-white/95 via-brand-50/95 to-brand-200/50 px-6 pt-28 pb-10 backdrop-blur-2xl lg:hidden"
           >
             {/* Subtle Ambient Orb */}
             <div
