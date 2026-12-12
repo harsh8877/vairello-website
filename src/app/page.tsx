@@ -2,6 +2,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
+import { ProductShowcase } from "@/components/ProductShowcase";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Marquee />
+        <ProductShowcase />
         {/* Remaining product sections will be mounted here */}
       </main>
     </div>
