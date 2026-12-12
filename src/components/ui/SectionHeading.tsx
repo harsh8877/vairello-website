@@ -64,7 +64,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex max-w-3xl flex-col gap-3.5",
+        "flex max-w-3xl flex-col gap-4",
         ALIGN_CLASSES[align],
         className
       )}
@@ -83,7 +83,7 @@ export function SectionHeading({
 
       <Heading
         className={cn(
-          "font-heading text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl lg:text-5xl leading-[1.12]",
+          "font-heading text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl lg:text-5xl leading-[1.1]",
           titleClassName
         )}
       >

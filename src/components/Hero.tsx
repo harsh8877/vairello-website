@@ -8,8 +8,10 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform,
+  useVelocity,
 } from "motion/react";
 import { ArrowUpRight, ShoppingBag } from "lucide-react";
 import { Button, Sparkle } from "@/components/ui";
@@ -154,6 +156,24 @@ export function Hero() {
   const shiftX = useSpring(rawShiftX, springConfig);
   const shiftY = useSpring(rawShiftY, springConfig);
 
+  // Scroll-velocity parallax drift on the floating soap bubbles
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothScrollVelocity = useSpring(scrollVelocity, {
+    stiffness: 180,
+    damping: 32,
+  });
+  const bubbleParallaxY = useTransform(
+    smoothScrollVelocity,
+    [-2000, 0, 2000],
+    [48, 0, -48]
+  );
+  const bubbleParallaxX = useTransform(
+    smoothScrollVelocity,
+    [-2000, 0, 2000],
+    [-14, 0, 14]
+  );
+
   useEffect(() => {
     if (shouldReduceMotion) {
       floatY.set(0);
@@ -211,7 +231,7 @@ export function Hero() {
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden bg-linear-to-b from-white via-brand-50/80 to-white pt-24 pb-20 sm:pt-28 sm:pb-24"
+      className="relative flex min-h-svh w-full flex-col justify-center overflow-hidden bg-linear-to-b from-white via-brand-50/80 to-white pt-28 pb-28 sm:pt-32 sm:pb-32 lg:pb-24"
     >
       {/* Animated Soft Gradient Mesh Background */}
       <div
@@ -276,11 +296,12 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(255,255,255,0.85),rgba(255,255,255,0.2)_60%,transparent_100%)]" />
       </div>
 
-      {/* 20 Floating Soap Bubbles */}
+      {/* 20 Floating Soap Bubbles with Scroll-Speed Parallax Drift */}
       {!shouldReduceMotion && (
-        <div
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
+          style={{ y: bubbleParallaxY, x: bubbleParallaxX }}
+          className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
         >
           {SOAP_BUBBLES.map((bubble) => (
             <motion.div
@@ -331,7 +352,7 @@ export function Hero() {
               <span className="absolute right-[20%] bottom-[18%] h-[12%] w-[12%] rounded-full bg-white/60" />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       )}
 
       {/* 5 Twinkling Sparkle Stars */}
@@ -368,7 +389,7 @@ export function Hero() {
           </motion.div>
 
           {/* Masked Word-by-Word Staggered Headline */}
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-brand-900 sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.06]">
+          <h1 className="font-heading text-4xl font-extrabold tracking-[-0.03em] text-brand-900 sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.04]">
             <span className="sr-only">{SLOGAN}</span>
             <span
               aria-hidden="true"
@@ -446,6 +467,7 @@ export function Hero() {
               size="lg"
               href={FLIPKART_LINK}
               target="_blank"
+              data-cursor="buy"
               className="w-full sm:w-auto"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
@@ -458,6 +480,7 @@ export function Hero() {
               size="lg"
               href={MEESHO_LINK}
               target="_blank"
+              data-cursor="buy"
               className="w-full sm:w-auto"
             >
               <span>Buy on Meesho</span>
@@ -500,7 +523,10 @@ export function Hero() {
             />
 
             {/* Bottle Entrance (scale 0.8->1 + blur(12px)->0 + opacity) + Mouse Parallax + Float */}
-            <div className="relative z-10 w-full perspective-[1100px]">
+            <div
+              data-cursor="bottle"
+              className="relative z-10 w-full perspective-[1100px]"
+            >
               <motion.div
                 style={
                   enableParallax
@@ -584,7 +610,7 @@ export function Hero() {
           delay: shouldReduceMotion ? 0 : 0.95,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="pointer-events-auto absolute bottom-5 left-1/2 z-10 -translate-x-1/2 sm:bottom-7"
+        className="pointer-events-auto absolute bottom-4 left-1/2 z-10 -translate-x-1/2 sm:bottom-7"
       >
         <a
           href="#benefits"

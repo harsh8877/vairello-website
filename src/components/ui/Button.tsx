@@ -59,11 +59,14 @@ export function Button(props: ButtonProps) {
   const {
     variant = "primary",
     size = "md",
-    magneticStrength = 0.22,
+    magneticStrength,
     className,
     children,
     ...rest
   } = props;
+
+  const resolvedMagneticStrength =
+    magneticStrength ?? (variant === "primary" ? 0.28 : 0.18);
 
   const shouldReduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
@@ -82,9 +85,15 @@ export function Button(props: ButtonProps) {
     const offsetX = event.clientX - (rect.left + rect.width / 2);
     const offsetY = event.clientY - (rect.top + rect.height / 2);
 
-    const maxPull = 10;
-    const nextX = Math.max(-maxPull, Math.min(maxPull, offsetX * magneticStrength));
-    const nextY = Math.max(-maxPull, Math.min(maxPull, offsetY * magneticStrength));
+    const maxPull = variant === "primary" ? 12 : 9;
+    const nextX = Math.max(
+      -maxPull,
+      Math.min(maxPull, offsetX * resolvedMagneticStrength)
+    );
+    const nextY = Math.max(
+      -maxPull,
+      Math.min(maxPull, offsetY * resolvedMagneticStrength)
+    );
 
     rawX.set(nextX);
     rawY.set(nextY);

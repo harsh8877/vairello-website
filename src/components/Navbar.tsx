@@ -225,6 +225,7 @@ export function Navbar() {
               <Button
                 variant="primary"
                 size="sm"
+                data-cursor="buy"
                 onClick={handleBuyNowClick}
                 className="px-6 py-2.5"
               >
@@ -357,6 +358,7 @@ export function Navbar() {
               <Button
                 variant="primary"
                 size="lg"
+                data-cursor="buy"
                 onClick={handleBuyNowClick}
                 className="w-full"
               >

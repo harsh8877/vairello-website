@@ -433,7 +433,7 @@ export function ProductShowcase() {
     >
       <motion.div
         style={{ backgroundColor }}
-        className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden px-5 pt-20 pb-6 sm:px-8 sm:pt-24 sm:pb-8 lg:px-12"
+        className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden px-5 pt-18 pb-4 sm:px-8 sm:pt-24 sm:pb-8 lg:px-12"
       >
         {/* Top Subtle Header */}
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
@@ -471,7 +471,10 @@ export function ProductShowcase() {
           ))}
 
           {/* Center Bottle Showcase */}
-          <div className="relative z-10 flex items-center justify-center">
+          <div
+            data-cursor="bottle"
+            className="relative z-10 flex items-center justify-center"
+          >
             <motion.div
               aria-hidden="true"
               style={{ scale: glowScale }}
@@ -484,20 +487,20 @@ export function ProductShowcase() {
                 rotate: bottleRotate,
                 y: bottleY,
               }}
-              className="relative aspect-4/5 w-42 will-change-transform sm:w-54 lg:w-68"
+              className="relative aspect-4/5 w-36 will-change-transform sm:w-52 lg:w-68"
             >
               <Image
                 src={IMAGE_PATHS.bottles}
                 alt={PRODUCT_NAME}
                 fill
-                sizes="(max-width: 640px) 168px, (max-width: 1024px) 216px, 272px"
+                sizes="(max-width: 640px) 144px, (max-width: 1024px) 208px, 272px"
                 className="object-contain drop-shadow-[0_28px_46px_rgba(10,46,92,0.18)] select-none"
               />
             </motion.div>
           </div>
 
           {/* Mobile Callouts Below Bottle */}
-          <div className="relative mt-8 h-36 w-full sm:mt-10 lg:hidden">
+          <div className="relative mt-6 h-34 w-full sm:mt-8 lg:hidden">
             {SHOWCASE_FEATURES.map((feature) => (
               <MobileCallout
                 key={`mobile-${feature.number}`}
