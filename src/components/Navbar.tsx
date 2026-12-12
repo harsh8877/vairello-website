@@ -193,7 +193,7 @@ export function Navbar() {
               src={IMAGE_PATHS.logo}
               alt={BRAND_NAME}
               width={140}
-              height={40}
+              height={50}
               preload
               fetchPriority="high"
               className="h-8 w-auto object-contain sm:h-9"

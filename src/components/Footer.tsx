@@ -99,7 +99,7 @@ export function Footer() {
                 src={IMAGE_PATHS.logo}
                 alt={BRAND_NAME}
                 width={140}
-                height={40}
+                height={50}
                 className="h-9 w-auto object-contain"
               />
             </a>
